@@ -6,7 +6,21 @@
     - เมื่อ Algorithm นี้ทำงาน จะต้องเห็นผลลัพธ์ดังนี้
 */
 
-// Start coding here
+//objName.key or objName['key']
+// ใช้ for of แกะ array และ ใช้ for...in แกะ obj
+
+const showStudentsData = (studentsInfo) => {
+  let result = "";
+  for (const student of studentsInfo){ // [ {}, {}, {} ]
+    for(const key in student){ // {} ตัวที่ 1,2,3
+      result = result + `${key}: ${student[key]}` + "\n"; //แต่ละรอบจะเอา key: value มาเพิ่มไปเรื่อยๆ
+    }
+    result = result + "-------------------" + "\n";
+  }
+  return result;
+}
+
+
 
 const studentsInfo = [
   { name: "Alice", age: 14, classNumber: 8, favoriteSubject: "Math" },
